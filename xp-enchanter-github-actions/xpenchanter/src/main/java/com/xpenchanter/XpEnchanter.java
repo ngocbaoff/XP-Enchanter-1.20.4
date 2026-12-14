@@ -12,9 +12,12 @@ public class XpEnchanter {
     public static final int MAX_LEVEL = 400000;
 
     private static final String PROTOCOL = "1";
-    public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
-            new ResourceLocation(MODID, "main"),
-            () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
+    public static final SimpleChannel CHANNEL = NetworkRegistry.ChannelBuilder
+            .named(new ResourceLocation(MODID, "main"))
+            .networkProtocolVersion(() -> PROTOCOL)
+            .clientAcceptedVersions(PROTOCOL::equals)
+            .serverAcceptedVersions(PROTOCOL::equals)
+            .simpleChannel();
 
     public XpEnchanter() {
         CHANNEL.messageBuilder(ApplyEnchantPacket.class, 0)
