@@ -8,11 +8,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraftforge.network.NetworkEvent;
+import net.minecraftforge.event.network.CustomPayloadEvent;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.Map;
-import java.util.function.Supplier;
 
 /** Client -> server: "set enchantment X to level N on the item in my main hand". */
 public class ApplyEnchantPacket {
@@ -33,15 +32,12 @@ public class ApplyEnchantPacket {
         return new ApplyEnchantPacket(buf.readResourceLocation(), buf.readVarInt());
     }
 
-    public static void handle(ApplyEnchantPacket msg, Supplier<NetworkEvent.Context> sup) {
-        NetworkEvent.Context ctx = sup.get();
-        ctx.enqueueWork(() -> {
-            ServerPlayer player = ctx.getSender();
-            if (player != null) {
-                apply(player, msg.id, msg.level);
-            }
-        });
-        ctx.setPacketHandled(true);
+    /** Registered with consumerMainThread, so this handler already runs on the game thread. */
+    public static void handle(ApplyEnchantPacket msg, CustomPayloadEvent.Context ctx) {
+        ServerPlayer player = ctx.getSender();
+        if (player != null) {
+            apply(player, msg.id, msg.level);
+        }
     }
 
     /** All validation happens here on the server; never trust the client. */
