@@ -10,13 +10,12 @@ import net.minecraftforge.network.SimpleChannel;
 public class XpEnchanter {
     public static final String MODID = "xpenchanter";
     public static final int MAX_LEVEL = 400000;
+    private static final int PROTOCOL = 1;
 
-    private static final String PROTOCOL = "1";
     public static final SimpleChannel CHANNEL = ChannelBuilder
             .named(new ResourceLocation(MODID, "main"))
-            .networkProtocolVersion(() -> PROTOCOL)
-            .clientAcceptedVersions(PROTOCOL::equals)
-            .serverAcceptedVersions(PROTOCOL::equals)
+            .networkProtocolVersion(PROTOCOL)
+            .acceptedVersions((status, version) -> version == PROTOCOL)
             .simpleChannel();
 
     public XpEnchanter() {
