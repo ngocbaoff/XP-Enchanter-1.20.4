@@ -12,6 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.ArrayList;
@@ -54,7 +55,6 @@ public class EnchantPickScreen extends Screen {
         int pages = Math.max(1, (available.size() + perPage - 1) / perPage);
         page = Math.min(page, pages - 1);
 
-        // Enchantment list
         int start = page * perPage;
         for (int i = start; i < Math.min(available.size(), start + perPage); i++) {
             Enchantment e = available.get(i);
@@ -68,7 +68,6 @@ public class EnchantPickScreen extends Screen {
             }).bounds(left, top + (i - start) * ROW_H, LIST_W, 20).build());
         }
 
-        // Paging
         int navY = top + perPage * ROW_H + 4;
         this.addRenderableWidget(Button.builder(Component.literal("<"), b -> {
             page = Math.max(0, page - 1);
@@ -79,7 +78,6 @@ public class EnchantPickScreen extends Screen {
             this.rebuildWidgets();
         }).bounds(left + LIST_W - 40, navY, 40, 20).build());
 
-        // Right panel: level + actions
         int rx = left + LIST_W + 20;
         levelBox = new EditBox(this.font, rx, top + 14, 120, 20, Component.empty());
         levelBox.setMaxLength(6);
@@ -119,7 +117,7 @@ public class EnchantPickScreen extends Screen {
         if (selected == null) return;
         ResourceLocation id = ForgeRegistries.ENCHANTMENTS.getKey(selected);
         if (id == null) return;
-        XpEnchanter.CHANNEL.sendToServer(new ApplyEnchantPacket(id, level));
+        XpEnchanter.CHANNEL.send(new ApplyEnchantPacket(id, level), PacketDistributor.SERVER.noArg());
     }
 
     @Override
