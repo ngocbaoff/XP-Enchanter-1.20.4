@@ -1,0 +1,12 @@
+{
+  "key.xpenchanter.open": "Open enchant picker",
+  "key.categories.xpenchanter": "XP Enchanter",
+  "gui.xpenchanter.title": "Choose enchantment",
+  "gui.xpenchanter.level": "Level (0 - %s):",
+  "gui.xpenchanter.max": "Max",
+  "gui.xpenchanter.apply": "Apply",
+  "gui.xpenchanter.remove": "Remove",
+  "gui.xpenchanter.cost": "Cost: 1 XP point per Apply",
+  "msg.xpenchanter.no_xp": "You need at least 1 XP point",
+  "msg.xpenchanter.empty_hand": "Hold an item first"
+}

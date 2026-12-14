@@ -1,0 +1,29 @@
+modLoader="javafml"
+loaderVersion="[49,)"
+license="All rights reserved"
+
+[[mods]]
+modId="xpenchanter"
+version="1.0.0"
+displayName="XP Enchanter"
+authors="You"
+description='''
+Hold an item and press Ctrl+M to pick any enchantment it supports, at any level up to 400000, for just 1 XP point per use.
+'''
+
+[[mixins]]
+config="xpenchanter.mixins.json"
+
+[[dependencies.xpenchanter]]
+modId="forge"
+mandatory=true
+versionRange="[49,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.xpenchanter]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.4,1.20.5)"
+ordering="NONE"
+side="BOTH"

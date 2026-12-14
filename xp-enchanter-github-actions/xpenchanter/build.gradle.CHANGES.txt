@@ -1,0 +1,34 @@
+Cac thay doi can them vao build.gradle cua Forge 1.20.4 MDK (49.0.x) de mixin chay duoc:
+
+1) Trong khoi buildscript (hoac dau file, neu MDK cua ban chua co):
+
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net' }
+        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'org.spongepowered:mixingradle:0.7.+'
+    }
+}
+
+2) Sau dong  plugins { ... }  them:
+
+apply plugin: 'org.spongepowered.mixin'
+
+mixin {
+    add sourceSets.main, 'xpenchanter.refmap.json'
+    config 'xpenchanter.mixins.json'
+}
+
+3) Trong khoi dependencies { ... } them:
+
+annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+
+4) Trong moi run config (client, server, data...) o khoi minecraft { runs { ... } } them 2 dong:
+
+property 'mixin.env.remapRefMap', 'true'
+property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
+
+5) Dat  mod_id=xpenchanter  trong gradle.properties (neu MDK co dung mod_id).

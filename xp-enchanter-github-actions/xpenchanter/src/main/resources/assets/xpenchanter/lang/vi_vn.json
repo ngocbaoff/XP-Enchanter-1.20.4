@@ -1,0 +1,12 @@
+{
+  "key.xpenchanter.open": "Mở bảng chọn phù phép",
+  "key.categories.xpenchanter": "XP Enchanter",
+  "gui.xpenchanter.title": "Chọn phù phép",
+  "gui.xpenchanter.level": "Cấp độ (0 - %s):",
+  "gui.xpenchanter.max": "Tối đa",
+  "gui.xpenchanter.apply": "Áp dụng",
+  "gui.xpenchanter.remove": "Gỡ bỏ",
+  "gui.xpenchanter.cost": "Phí: 1 điểm kinh nghiệm mỗi lần Áp dụng",
+  "msg.xpenchanter.no_xp": "Bạn cần ít nhất 1 điểm kinh nghiệm",
+  "msg.xpenchanter.empty_hand": "Hãy cầm một vật phẩm trước"
+}
